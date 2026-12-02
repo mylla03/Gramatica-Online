@@ -36,11 +36,11 @@
                 <li><a href="{{ url_for('gramatica') }}"><i class="fa-solid fa-book"></i> Gramática</a></li>
                 <li><a href="{{ url_for('atividades') }}"><i class="fa-solid fa-pen"></i> Exercícios</a></li>
                 <li><a href="{{ url_for('ranking') }}"><i class="fa-solid fa-trophy"></i> Ranking</a></li>
-                {# {% if usuario_logado.tipo_vinculo == 'Servidor (Docente)' %} #}
+                {% if usuario_logado.tipo_vinculo == 'Servidor (Docente)' %} 
                     <li><a href="{{ url_for('listar_assuntos') }}"><i class="fa-solid fa-cog"></i>Assuntos</a></li>
                     <li><a href="{{ url_for('listar_atividades') }}"><i class="fa-solid fa-cog"></i> Atividades</a></li>
                     <li><a href="{{ url_for('listar_questoes') }}"><i class="fa-solid fa-cog"></i>Questões</a></li>
-                {# {% endif %} #}
+                {% endif %}
             </ul>
         </nav>
     </header>
