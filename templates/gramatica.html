@@ -62,7 +62,7 @@
         
         {% if not encontrou_usuario %}
             <p style="color: #6c757d; font-style: italic; text-align: center; padding: 15px;">
-                Nenhum conteúdo adicionado ainda. Clique em "Adicionar Assunto" para começar!
+                Nenhum conteúdo adicionado ainda. {% if usuario_logado.tipo_vinculo == 'Servidor (Docente)' %} Clique em "Adicionar Assunto" para começar!{% endif %}
             </p>
         {% endif %}
     </div>

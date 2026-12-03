@@ -36,7 +36,6 @@ class AtividadeServico:
             nome=nome,
             dificuldade=dificuldade,
             assunto_id=assunto_id,
-            tipo=tipo
         )
         db.session.add(nova_atividade)
         db.session.commit()
@@ -58,7 +57,7 @@ class AtividadeServico:
         except IntegrityError:
             db.session.rollback()
             return False, "Existem questões vinculadas a esta atividade. Remova-as primeiro."
-            
+
     @staticmethod
     def contar_total():
         """Retorna o número total de atividades cadastradas no sistema"""

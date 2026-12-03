@@ -240,6 +240,7 @@ def registrar_rotas(app):
         redir = verificar_login()
         if redir: return redir
         atividade = AtividadeServico.buscar_por_id(id)
+        
         if request.method == 'POST':
             acertos = 0
             total = len(atividade.questoes)
@@ -256,13 +257,18 @@ def registrar_rotas(app):
                     "acertou": acertou
                 })
             nota = round((acertos / total) * 10, 1) if total > 0 else 0
+            
+            ResultadoServico.salvar_primeira_tentativa(atividade.id, acertos, total)
+            
             return render_template("resultado_atividade.html",
                 atividade=atividade,
                 resultado_questoes=resultado_questoes,
                 acertos=acertos,
                 total=total,
                 nota=nota)
+        
         return render_template("responder_atividade.html", atividade=atividade)
+
 
     @app.route('/editar_atividade/<int:id>', methods=['GET', 'POST'])
     def editar_atividade(id):
