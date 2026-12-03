@@ -521,19 +521,16 @@ def registrar_rotas(app):
         if redir: return redir
         
         gabarito = {
-            "q1": "A",
-            "q2": "C",
-            "q3": "B",
-            "q4": "D",
-            "q5": "A",
-            "q6": "B",
-            "q7": "D"
+            "q1": "A", "q2": "C", "q3": "B",
+            "q4": "D", "q5": "A", "q6": "B", "q7": "D"
         }
         
-        respostas_usuario = {chave: request.form.get(chave) for chave in gabarito}
+        respostas_usuario = {chave: request.form.get(chave, "").upper().strip() for chave in gabarito}
         acertos = sum(1 for k in gabarito if respostas_usuario.get(k) == gabarito[k])
         total = len(gabarito)
         nota = round((acertos / total) * 10, 1) if total > 0 else 0
+        
+        ResultadoServico.salvar_atividade_fixa("pontuacao", acertos, total)
         
         resultados = {k: {
             "resposta_usuario": respostas_usuario.get(k),
@@ -542,11 +539,8 @@ def registrar_rotas(app):
         } for k in gabarito}
         
         return render_template("resultado_exercicio.html", 
-                            resultados=resultados,
-                            acertos=acertos,
-                            total=total,
-                            nota=nota,
-                            titulo="Pontuação")
+                    resultados=resultados, acertos=acertos, total=total, nota=nota, titulo="Pontuação")
+
 
 
     @app.route("/respostas_periodo_simples", methods=["POST"])
@@ -555,18 +549,16 @@ def registrar_rotas(app):
         if redir: return redir
         
         gabarito = {
-            "q1": "A",
-            "q2": "C",
-            "q3": "A",
-            "q4": "E",
-            "q5": "B",
-            "q6": "B"
+            "q1": "A", "q2": "C", "q3": "A",
+            "q4": "E", "q5": "B", "q6": "B"
         }
         
-        respostas_usuario = {chave: request.form.get(chave) for chave in gabarito}
+        respostas_usuario = {chave: request.form.get(chave, "").upper().strip() for chave in gabarito}
         acertos = sum(1 for k in gabarito if respostas_usuario.get(k) == gabarito[k])
         total = len(gabarito)
         nota = round((acertos / total) * 10, 1) if total > 0 else 0
+        
+        ResultadoServico.salvar_atividade_fixa("periodo_simples", acertos, total)
         
         resultados = {k: {
             "resposta_usuario": respostas_usuario.get(k),
@@ -575,11 +567,8 @@ def registrar_rotas(app):
         } for k in gabarito}
         
         return render_template("resultado_exercicio.html", 
-                            resultados=resultados,
-                            acertos=acertos,
-                            total=total,
-                            nota=nota,
-                            titulo="Período Simples")
+                    resultados=resultados, acertos=acertos, total=total, nota=nota, titulo="Período Simples")
+
 
 
     @app.route("/respostas_periodo_composto", methods=["POST"])
@@ -588,18 +577,16 @@ def registrar_rotas(app):
         if redir: return redir
         
         gabarito = {
-            "q1": "B",
-            "q2": "C",
-            "q3": "C",
-            "q4": "A",
-            "q5": "B",
-            "q6": "D"
+            "q1": "B", "q2": "C", "q3": "C",
+            "q4": "A", "q5": "B", "q6": "D"
         }
         
-        respostas_usuario = {chave: request.form.get(chave) for chave in gabarito}
+        respostas_usuario = {chave: request.form.get(chave, "").upper().strip() for chave in gabarito}
         acertos = sum(1 for k in gabarito if respostas_usuario.get(k) == gabarito[k])
         total = len(gabarito)
         nota = round((acertos / total) * 10, 1) if total > 0 else 0
+        
+        ResultadoServico.salvar_atividade_fixa("periodo_composto", acertos, total)
         
         resultados = {k: {
             "resposta_usuario": respostas_usuario.get(k),
@@ -608,11 +595,8 @@ def registrar_rotas(app):
         } for k in gabarito}
         
         return render_template("resultado_exercicio.html", 
-                            resultados=resultados,
-                            acertos=acertos,
-                            total=total,
-                            nota=nota,
-                            titulo="Período Composto")
+                    resultados=resultados, acertos=acertos, total=total, nota=nota, titulo="Período Composto")
+
 
 
     @app.route("/respostas_classificacao_palavras", methods=["POST"])
@@ -621,18 +605,16 @@ def registrar_rotas(app):
         if redir: return redir
         
         gabarito = {
-            "q1": "B",
-            "q2": "C",
-            "q3": "D",
-            "q4": "D",
-            "q5": "C",
-            "q6": "A"
+            "q1": "B", "q2": "C", "q3": "D",
+            "q4": "D", "q5": "C", "q6": "A"
         }
         
-        respostas_usuario = {chave: request.form.get(chave) for chave in gabarito}
+        respostas_usuario = {chave: request.form.get(chave, "").upper().strip() for chave in gabarito}
         acertos = sum(1 for k in gabarito if respostas_usuario.get(k) == gabarito[k])
         total = len(gabarito)
         nota = round((acertos / total) * 10, 1) if total > 0 else 0
+        
+        ResultadoServico.salvar_atividade_fixa("classificacao_palavras", acertos, total)
         
         resultados = {k: {
             "resposta_usuario": respostas_usuario.get(k),
@@ -641,11 +623,8 @@ def registrar_rotas(app):
         } for k in gabarito}
         
         return render_template("resultado_exercicio.html", 
-                            resultados=resultados,
-                            acertos=acertos,
-                            total=total,
-                            nota=nota,
-                            titulo="Classificação de Palavras")
+                    resultados=resultados, acertos=acertos, total=total, nota=nota, titulo="Classificação de Palavras")
+
 
 
     @app.route("/auth/suap")
