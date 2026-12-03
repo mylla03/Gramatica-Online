@@ -50,7 +50,7 @@
                         {% endif %}
                     </td>
                     <td style="padding: 12px;">{{ item.usuario_nome }}</td>
-                    <td style="padding: 12px; text-align: center;">{{ item.atividades_concluidas }}/9</td>
+                    <td style="padding: 12px; text-align: center;">{{ item.atividades_concluidas }}/{{ total_atividades }}</td>
                     <td style="padding: 12px; text-align: center; font-weight: bold; color: #6a1b9a; font-size: 1.1em;">
                         {{ item.pontuacao_total | round(1) }}
                     </td>

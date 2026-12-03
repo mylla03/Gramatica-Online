@@ -58,3 +58,9 @@ class AtividadeServico:
         except IntegrityError:
             db.session.rollback()
             return False, "Existem questões vinculadas a esta atividade. Remova-as primeiro."
+            
+    @staticmethod
+    def contar_total():
+        """Retorna o número total de atividades cadastradas no sistema"""
+        return Atividade.query.count()
+

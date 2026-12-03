@@ -48,7 +48,8 @@ class ResultadoAtividade(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     usuario_nome = db.Column(db.String(150), nullable=False)
     usuario_matricula = db.Column(db.String(50), nullable=False)
-    atividade_numero = db.Column(db.Integer, nullable=False)
+    atividade_numero = db.Column(db.Integer, nullable=True)  
+    atividade_chave = db.Column(db.String(100), nullable=True)  
     nota = db.Column(db.Float, nullable=False)
     acertos = db.Column(db.Integer, nullable=False)
     total_questoes = db.Column(db.Integer, nullable=False)
@@ -56,4 +57,5 @@ class ResultadoAtividade(db.Model):
     
     __table_args__ = (
         db.UniqueConstraint('usuario_matricula', 'atividade_numero', name='_usuario_atividade_unico'),
+        db.UniqueConstraint('usuario_matricula', 'atividade_chave', name='_usuario_chave_unico'),  
     )

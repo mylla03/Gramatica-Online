@@ -498,7 +498,14 @@ def registrar_rotas(app):
         redir = verificar_login()
         if redir: return redir
         resultados = ResultadoServico.listar_ranking()
-        return render_template("ranking.html", ranking=resultados)
+        
+        ATIVIDADES_FIXAS = 4 
+        total_atividades_banco = AtividadeServico.contar_total()
+        total_atividades = ATIVIDADES_FIXAS + total_atividades_banco
+        
+        return render_template("ranking.html", ranking=resultados, total_atividades=total_atividades)
+
+
 
     # ROTAS DE CORREÇÃO DE EXERCÍCIOS#
 
@@ -546,8 +553,8 @@ def registrar_rotas(app):
             "q2": "C",
             "q3": "A",
             "q4": "E",
-            "q5": "b",
-            "q6": "b"
+            "q5": "B",
+            "q6": "B"
         }
         
         respostas_usuario = {chave: request.form.get(chave) for chave in gabarito}
