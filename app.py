@@ -14,7 +14,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "outra-chave-segura")
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///gramatica_online.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres.tenxguwtvexykxvdoowe:info4vLabinfo@aws-0-sa-east-1.pooler.supabase.com:5432/postgres'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['TEMPLATES_AUTO_RELOAD'] = True
 app.jinja_env.auto_reload = True
