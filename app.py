@@ -9,10 +9,12 @@ from authlib.integrations.flask_client import OAuth
 from authlib.integrations.base_client.errors import OAuthError
 from requests.exceptions import RequestException
 from datetime import datetime
+from flask_migrate import Migrate
 
 load_dotenv()
 
 app = Flask(__name__)
+migrate = Migrate(app, db)
 app.secret_key = os.environ.get("SECRET_KEY", "outra-chave-segura")
 app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres.tenxguwtvexykxvdoowe:info4vLabinfo@aws-0-sa-east-1.pooler.supabase.com:5432/postgres'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
