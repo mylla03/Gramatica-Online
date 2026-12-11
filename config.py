@@ -1,28 +1,32 @@
 import os
+import secrets
+from dotenv import load_dotenv
+from pathlib import Path
 from urllib.parse import quote_plus
 
-CURRENT_DATABASE = os.environ.get("CURRENT_DATABASE")
+load_dotenv()
 
-if CURRENT_DATABASE == "sqlite":
-    SQLITE_DATABASE_PATH = os.environ.get("SQLITE_DATABASE_PATH")
-    SQLALCHEMY_DATABASE_URI = f"sqlite:///{SQLITE_DATABASE_PATH}"
+BASE_DIR = Path(__file__).resolve().parent
+SQLITE_DATABASE_PATH = BASE_DIR / "instance" / "gramatica_online.db"
 
-elif CURRENT_DATABASE == "mysql":
-    DB_USERNAME = os.environ.get("DB_USERNAME")
-    DB_PASSWORD = os.environ.get("DB_PASSWORD")
-    DB_HOST = os.environ.get("DB_HOST")
-    DB_PORT = os.environ.get("DB_PORT")
-    DB_NAME = os.environ.get("DB_NAME")
-    SQLALCHEMY_DATABASE_URI = f"mysql+mysqlconnector://{DB_USERNAME}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+class Config:
+    SECRET_KEY = os.environ.get(
+        "SECRET_KEY", "chave-gramatica_online"
+    )
 
-elif CURRENT_DATABASE == "postgresql":
-    DB_USERNAME = os.environ.get("DB_USERNAME")
-    DB_PASSWORD = os.environ.get("DB_PASSWORD")
-    DB_HOST = os.environ.get("DB_HOST")
-    DB_PORT = os.environ.get("DB_PORT")
-    DB_NAME = os.environ.get("DB_NAME")
-    SQLALCHEMY_DATABASE_URI = f"postgresql://{DB_USERNAME}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    DB_PASSWORD = os.getenv("DB_PASSWORD")
+    DB_USERNAME = os.getenv("DB_USERNAME")
+    DB_HOST = os.getenv("DB_HOST")
+    DB_PORT = os.getenv("DB_PORT")
+    DB_NAME = os.getenv("DB_NAME")
+    SECRET_KEY = os.getenv("SECRET_KEY", secrets.token_hex(16))
+    CURRENT_DATABASE = os.getenv("CURRENT_DATABASE", "sqlite").lower()
 
+    if CURRENT_DATABASE == "sqlite":
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{SQLITE_DATABASE_PATH}"
+    elif CURRENT_DATABASE == "mysql":
+        SQLALCHEMY_DATABASE_URI = f"mysql+mysqlconnector://{DB_USERNAME}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+    elif CURRENT_DATABASE == "postgresql":
+        SQLALCHEMY_DATABASE_URI = f"postgresql://{DB_USERNAME}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
-SQLALCHEMY_TRACK_MODIFICATIONS = False
-SECRET_KEY = os.environ.get("SECRET_KEY")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
