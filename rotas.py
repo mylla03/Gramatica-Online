@@ -33,9 +33,6 @@ def verificar_login():
     return None
 
 def verificar_professor():
-    # REMOVA a linha 'return None' abaixo quando terminar os testes
-    return None
-    # -------------------------------------------------
     redir = verificar_login()
     if redir:
         return redir

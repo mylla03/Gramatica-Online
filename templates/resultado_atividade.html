@@ -21,58 +21,58 @@
                 <label class="opcao">
                     A) {{ item.questao.alternativa_a }}
                     {% if item.resposta_correta == 'A' %}
-                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;">✅ Correta</span>
+                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;"> Correta</span>
                     {% endif %}
                     {% if item.resposta_aluno == 'A' and not item.acertou %}
-                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;">❌ Sua resposta</span>
+                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;"> Sua resposta</span>
                     {% endif %}
                 </label>
 
                 <label class="opcao">
                     B) {{ item.questao.alternativa_b }}
                     {% if item.resposta_correta == 'B' %}
-                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;">✅ Correta</span>
+                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;"> Correta</span>
                     {% endif %}
                     {% if item.resposta_aluno == 'B' and not item.acertou %}
-                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;">❌ Sua resposta</span>
+                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;"> Sua resposta</span>
                     {% endif %}
                 </label>
 
                 <label class="opcao">
                     C) {{ item.questao.alternativa_c }}
                     {% if item.resposta_correta == 'C' %}
-                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;">✅ Correta</span>
+                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;"> Correta</span>
                     {% endif %}
                     {% if item.resposta_aluno == 'C' and not item.acertou %}
-                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;">❌ Sua resposta</span>
+                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;"> Sua resposta</span>
                     {% endif %}
                 </label>
 
                 <label class="opcao">
                     D) {{ item.questao.alternativa_d }}
                     {% if item.resposta_correta == 'D' %}
-                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;">✅ Correta</span>
+                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;"> Correta</span>
                     {% endif %}
                     {% if item.resposta_aluno == 'D' and not item.acertou %}
-                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;">❌ Sua resposta</span>
+                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;"> Sua resposta</span>
                     {% endif %}
                 </label>
 
                 <label class="opcao">
                     E) {{ item.questao.alternativa_e }}
                     {% if item.resposta_correta == 'E' %}
-                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;">✅ Correta</span>
+                    <span style="color: var(--success-green); font-weight: bold; margin-left: 10px;"> Correta</span>
                     {% endif %}
                     {% if item.resposta_aluno == 'E' and not item.acertou %}
-                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;">❌ Sua resposta</span>
+                    <span style="color: #e74c3c; font-weight: bold; margin-left: 10px;"> Sua resposta</span>
                     {% endif %}
                 </label>
 
                 <div class="gabarito">
                     {% if item.acertou %}
-                    ✅ Parabéns! Você acertou essa questão.
+                     Parabéns! Você acertou essa questão.
                     {% else %}
-                    ❌ A resposta correta é a alternativa <strong>{{ item.resposta_correta }}</strong>. Revise esse assunto!
+                     A resposta correta é a alternativa <strong>{{ item.resposta_correta }}</strong>. Revise esse assunto!
                     {% endif %}
                 </div>
             </div>

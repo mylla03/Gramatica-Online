@@ -47,7 +47,6 @@ class ResultadoServico:
         matricula = usuario["matricula"]
         nome = usuario["nome"]
 
-        # Verifica se já foi feita
         ja_existe = ResultadoAtividade.query.filter_by(
             usuario_matricula=matricula,
             atividade_chave=chave_atividade

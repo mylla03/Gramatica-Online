@@ -10,9 +10,7 @@ class Assunto(db.Model):
     imagem = db.Column(db.String(255), nullable=True)
     arquivo_pdf = db.Column(db.String(255), nullable=True)
     atividades = db.relationship("Atividade", back_populates="assunto", lazy=True)
-    # Novo atributo — conforme solicitado
     tipo = db.Column(db.String(50), nullable=False, default="USUARIO")
-    # Valores permitidos: 'SISTEMA', 'PESQUISA', 'USUARIO'
 
     def get_imagem_url(self):
         if self.imagem:
